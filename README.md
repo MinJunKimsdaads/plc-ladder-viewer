@@ -20,10 +20,10 @@ A free, browser-based **PLC ladder diagram viewer and simulator**. Upload vendor
 
 | 벤더 | 도구 | 포맷 | 래더 렌더 | 통전 시뮬 |
 |---|---|---|:---:|:---:|
-| Mitsubishi | GX Works3 | IL CSV · 디바이스 코멘트 CSV · FB(Function Block) | ✅ | ✅ |
+| Mitsubishi | GX Works3 | **프로젝트 파일 `.gx3` 직접 임포트** · IL CSV · 디바이스 코멘트 CSV · FB(Function Block) | ✅ | ✅ |
 | Keyence | KV STUDIO | 니모닉 `.mnm` | ✅ | — |
-| Siemens | TIA Portal | TIA Openness XML — FB/OB 래더 + PLC 태그/DB/UDT 자산 뷰 | ✅ | — |
-| LS Electric | XG5000 | 프로그램 내보내기 `.pra`(XGK) / `.pri`(XGI) (베타) | ✅ | XGK 베타 |
+| Siemens | TIA Portal | 프로젝트 아카이브 `.zap19`/`.zap20`/`.zap21` **직접 임포트** — 블록 목록 + 래더(LAD) + PLC 태그/DB/UDT 자산 뷰 · TIA Openness XML — FB/OB 래더 + 자산 뷰 | ✅ | — |
+| LS Electric | XG5000 | **프로젝트 파일 `.xgwx` 직접 임포트** · 프로그램 `.pra`(XGK) / `.pri`(XGI) (베타) | ✅ | XGK 베타 |
 
 > 통전 시뮬레이션·자동 검수·타임차트·시나리오 테스트는 **Mitsubishi(GX Works3)** 래더에서 동작하고, **LS XGK(`.pra`)** 는 베타로 돌아갑니다. 다른 벤더는 렌더·FB 시각화 중심이며, Siemens SCL 네트워크는 플레이스홀더로 표시됩니다.
 
@@ -35,18 +35,18 @@ A free, browser-based **PLC ladder diagram viewer and simulator**. Upload vendor
 | 포맷 | 테스트 코퍼스 | 파싱 | 렌더 | 시뮬 | 남은 것 |
 |---|---|:---:|:---:|:---:|---|
 | Mitsubishi IL CSV | 실파일 5본 | 전수 | ✅ | ✅ | — |
-| Mitsubishi `.gx3` ※ | MELFA 공식 샘플 + 실샘플 2본 (3본, 룽 1,917) | 전수 | ✅ | ✅ | POU 이름 16/16 복원(세 경로 대조). 실행 타입(스캔·고정 주기·이벤트·대기)은 미해석. 일부 디바이스 코드 미확정 |
+| Mitsubishi `.gx3` | MELFA 공식 샘플 + 실샘플 2본 (3본, 룽 1,917) | 전수 | ✅ | ✅ | POU 이름 16/16 복원(세 경로 대조). 실행 타입(스캔·고정 주기·이벤트·대기)은 미해석. 일부 디바이스 코드 미확정 |
 | Keyence `.mnm` | 20본 | 전수 | ✅ | — | 태그 기반이라 시뮬 미지원. 위치결정 유닛 함수(`UnitBufMemRead` 등)와 `FBEXEC` 의 FB 는 이름까지만 표시 — 동작·핀은 미해석(20본에서 58줄) |
 | Siemens Openness XML | 43본 (래더 7본 + 자산 36본) | 전수 | ✅ | — | SCL 네트워크는 플레이스홀더 |
-| Siemens 프로젝트 파일 ※ | `.zap19`/`.zap21` | 래더 + 자산 | ✅ | — | 객체 이름 39,907건·피연산자 102,729건을 지멘스 변환기 출력과 전수 대조(불일치 0). 노하우 보호 블록과 SCL 네트워크는 래더로 못 그림. 블록 호출은 박스로 그리되 핀은 안 그림(프로젝트 파일에 핀 정보가 없음) |
+| Siemens 프로젝트 파일 | `.zap19`/`.zap21` | 래더 + 자산 | ✅ | — | 객체 이름 39,907건·피연산자 102,729건을 지멘스 변환기 출력과 전수 대조(불일치 0). 노하우 보호 블록과 SCL 네트워크는 래더로 못 그림. 블록 호출은 박스로 그리되 핀은 안 그림(프로젝트 파일에 핀 정보가 없음) |
 | LS `.pra` (XGK) | 30본 | 전수 | ✅ | 베타 | 시뮬은 XGK 매뉴얼의 타이머·카운터·F 플래그 등 일부 명령만. 실기 대조 안 함 |
 | LS `.pri` (XGI) | 베타 | 부분 | ✅ | — | 일부 코일 코드 미확정 |
-| LS `.xgwx` ※ | 2본 (룽 127) | 부분 | ✅ | — | 프로젝트 ▸ PLC ▸ 태스크 ▸ 프로그램 트리 복원(샘플 1본). Symbols → 코멘트 연동 미구현 |
+| LS `.xgwx` | 2본 (룽 127) | 부분 | ✅ | — | 프로젝트 ▸ PLC ▸ 태스크 ▸ 프로그램 트리 복원(샘플 1본). Symbols → 코멘트 연동 미구현 |
 
 **자동 검증.** 레포의 샘플 147본을 매번 전부 파싱하고 400스캔씩 시뮬해, 파싱 결과와
 시뮬 상태가 전과 같은지 해시로 대조합니다(골든 테스트). 같은 사실을 서로 다른 경로로
 구해 대조하는 검사(명령 정의, 출력 분류, IL 라운드트립, 코일 집계, 엔진 실행)도 함께
-돕니다. 시뮬 엔진 테스트 871개와 화면 시각 회귀 17장이 바뀔 때마다 돕니다.
+돕니다. 시뮬 엔진 테스트 877개와 화면 시각 회귀 25장이 바뀔 때마다 돕니다.
 
 **시뮬레이션의 한계.** 명령 의미론은 MELSEC 매뉴얼의 피연산자 표와 대조했지만
 **실제 PLC에서 돌려 확인한 것은 아닙니다.** 반복 실행(FOR/NEXT)과 연산 에러(SM0/SD0)는
@@ -54,13 +54,9 @@ A free, browser-based **PLC ladder diagram viewer and simulator**. Upload vendor
 실행하지 않고 "미지원"으로 보고합니다. 시뮬 시간은 화면 속도와 무관하게
 `스캔 수 × 스캔 시간` 으로 흐르므로, 같은 입력이면 어느 PC 에서나 같은 결과가 나옵니다.
 
-> ※ 표시한 세 줄은 **라이브러리에서만** 쓸 수 있습니다. 배포 사이트는 벤더
-> 프로젝트 파일 업로드를 받지 않습니다 — 각 설계 툴이 내보낸 파일만 받습니다.
-> 파서는 그대로 있고 `npm run verify:vendors` 가 계속 전수 검증합니다.
-
 ## 주요 기능 (Features)
 
-- 🗂️ **내보내기 파일만 받습니다** — 벤더 프로젝트 파일(`.gx3`/`.zap`/`.xgwx`)은 업로드를 받지 않습니다. 각 설계 툴에서 내보낸 CSV·XML·니모닉·프로그램 파일을 올려 주세요
+- 🗂️ **프로젝트 파일 직접 임포트** — GX Works3 `.gx3`, TIA Portal `.zap`, XG5000 `.xgwx`를 내보내기 없이 바로 열기 (디바이스 코멘트 자동 연동, POU ▸ 섹션 트리, TIA 내비와 같은 블록 트리)
 - 🧩 **FB 시각화** — GX Works3 FB 인스턴스, TIA Call, XG5000 XGI FB 인스턴스를 핀 블록으로 렌더링
 - 🎨 **그 도구의 눈으로 그리는 래더** — 지멘스는 TIA Portal 화풍(네트워크 접기·코멘트·블록 인터페이스), 키엔스 FB 는 핀 이름이 붙은 박스
 - ⚡ **통전 시뮬레이션 (Mitsubishi · LS XGK 베타)** — 고정 스캔 시계, RUN/STOP · 래치, 타이머/카운터 실시간 확인
@@ -79,7 +75,7 @@ A free, browser-based **PLC ladder diagram viewer and simulator**. Upload vendor
 
 PLC ladder viewer, ladder diagram, ladder logic simulator, 래더 뷰어, 래더 시뮬레이터,
 GX Works3, KV STUDIO, TIA Portal, XG5000, Mitsubishi PLC, Keyence PLC, Siemens PLC, LS Electric PLC,
-TIA Openness XML, IL parser, instruction list, 미쓰비시 래더, 지멘스 래더, PLC 로직 뷰어
+gx3 viewer, zap viewer, xgwx viewer, TIA Openness XML, IL parser, instruction list, 미쓰비시 래더, 지멘스 래더, PLC 로직 뷰어
 
 ## 개발자 (Author)
 
@@ -88,12 +84,20 @@ TIA Openness XML, IL parser, instruction list, 미쓰비시 래더, 지멘스 �
 
 ## 벤더별 가이드 (Vendor Guides)
 
-- [Mitsubishi 래더 뷰어 — GX Works3 IL CSV](https://ladder-view-demo.vercel.app/guides/mitsubishi-ladder-viewer.html)
-- [Siemens 래더 뷰어 — TIA Portal XML](https://ladder-view-demo.vercel.app/guides/siemens-ladder-viewer.html)
+- [Mitsubishi 래더 뷰어 — GX Works3 .gx3 / IL CSV](https://ladder-view-demo.vercel.app/guides/mitsubishi-ladder-viewer.html)
+- [Siemens 래더 뷰어 — TIA Portal .zap / XML](https://ladder-view-demo.vercel.app/guides/siemens-ladder-viewer.html)
 - [Keyence 래더 뷰어 — KV STUDIO .mnm](https://ladder-view-demo.vercel.app/guides/keyence-ladder-viewer.html)
-- [LS Electric 래더 뷰어 — XG5000 .pra / .pri](https://ladder-view-demo.vercel.app/guides/ls-electric-ladder-viewer.html)
+- [LS Electric 래더 뷰어 — XG5000 .xgwx / .pra / .pri](https://ladder-view-demo.vercel.app/guides/ls-electric-ladder-viewer.html)
 
 ## 패치노트 (Changelog)
+
+### 2026-12-03
+- **프로젝트 파일 업로드를 다시 엽니다** — GX Works3 `.gx3` · TIA Portal `.zap19`/`.zap20`/`.zap21` · XG5000 `.xgwx` 를
+  내보내기 없이 그대로 올릴 수 있습니다. 2026-10-13 에 업로드를 닫았던 동안에도 파서는 그대로 두고 매번 전수 검증했습니다
+  - `.gx3`: POU ▸ 섹션 트리, 디바이스 코멘트 자동 연동. 7z 로 저장된 프로젝트는 목차까지만 읽습니다
+  - `.zap`: TIA 내비와 같은 블록 트리, 블록을 누르면 래더, PLC 태그 · DB · UDT 는 표로
+  - `.xgwx`: 프로젝트 ▸ PLC ▸ 태스크 ▸ 프로그램 트리
+  - 내보낸 파일(CSV · XML · `.mnm` · `.pra`/`.pri`)도 지금처럼 그대로 받습니다
 
 ### 2026-11-25
 - **HMI 화면 만들기: SVG 위젯 놓기** — 도구 모음에 *위젯* 탭이 생겼습니다. `.svghmi` 파일을 올리거나 *SVG 위젯 만들기* 에서
